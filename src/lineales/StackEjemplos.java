@@ -9,6 +9,7 @@ public class StackEjemplos {
         runEjemplo1();
         runEjemplo2();
         runEjemplo3();
+        runEjemplo4();
     }
 
     private void runEjemplo1() {
@@ -67,17 +68,40 @@ public class StackEjemplos {
         stack.push(new Persona(1, "Pedro", 25));
         stack.push(new Persona(1, "Juan", 30));
 
-        System.out.println("Pila\t " + stack);
-        Persona p = stack.pop();
-        stack.pop();
-        System.out.println(stack.pop());
-        Persona p2 = stack.peek();
-        stack.push(p);
-        System.out.println("Tamanio\t " + stack.size());
-
-
-        
+        System.out.println("Pila\t " + stack); // Imprime la lista
+        Persona p = stack.pop(); // Elimina al utlimo Juan
+        stack.pop(); // Elimina a Pedro
+        System.out.println(stack.pop()); // Elimina a Ana pero imprime Ana
+        Persona p2 = stack.peek(); // Muestra a Maria
+        stack.push(p); // Agrega a Juan ya que p = stack.pop(); y en ese esta Juan el ultimo
+        System.out.println("Tamanio\t " + stack.size()); // Muestra el tamanio que queda de resultado
     }
 
+    private boolean runEjemplo4() {
+    System.out.println("\nE4 -> Validor ");
+    
+    String c = "(()[])";
+    Stack<Character> s = new Stack<>();
+
+    for (int i = 0; i < c.length(); i++) {
+        char car = c.charAt(i);
+
+        if (car == '(' || car == '[') {
+            s.push(car);
+        } else if (car == ')' || car == ']') {
+            if (s.isEmpty()) {
+                return false;
+            }
+            char u = s.pop();
+            if (car == ')' && u != '(') {
+                return false;
+            }
+            if (car == ']' && u != '[') {
+                return false;
+            }
+        }
+    }
+    return s.isEmpty();
+    }
 }
 
