@@ -1,11 +1,9 @@
-import lineales.StackEjemplos;
+import stacks.StacksEjemplos;
+import stacks.demos.StacksDemos;
 
 public class App {
     public static void main(String[] args) throws Exception {
-        StackEjemplos StackEjemplos = new StackEjemplos();
-
-        System.out.println(StackEjemplos);
+        new StacksEjemplos();
+        new StacksDemos();
     }
-
-    
 }
